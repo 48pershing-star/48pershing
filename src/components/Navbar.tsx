@@ -40,7 +40,7 @@ const Navbar = () => {
             </Link>
           ))}
           <Button size="sm" onClick={openContactForm} className="font-body text-xs uppercase tracking-wider">
-            Talk to Our Team
+            Learn More
           </Button>
         </div>
 
@@ -75,7 +75,7 @@ const Navbar = () => {
             onClick={() => { setOpen(false); openContactForm(); }}
             className="block px-6 py-3 font-body text-sm tracking-wide uppercase text-primary font-semibold"
           >
-            Talk to Our Team
+            Learn More
           </button>
         </div>
       )}

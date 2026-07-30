@@ -31,7 +31,7 @@ const Footer = () => {
               Build-to-suit construction execution
             </p>
             <Button size="sm" onClick={openContactForm} className="font-body text-xs uppercase tracking-wider">
-              Talk to Our Team
+              Learn More
             </Button>
           </div>
         </div>
