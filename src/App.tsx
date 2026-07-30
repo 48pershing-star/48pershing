@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ContactFormProvider } from "@/components/ContactFormProvider";
 import Navbar from "@/components/Navbar";
-import Chatbot from "@/components/Chatbot";
 import Footer from "@/components/Footer";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import ErrorBoundarySection from "@/components/ErrorBoundarySection";
@@ -36,9 +35,6 @@ const App = () => (
               </Routes>
             </ErrorBoundarySection>
             <Footer />
-            {/* <ErrorBoundarySection fallbackMessage="Chat is temporarily unavailable">
-              <Chatbot />
-            </ErrorBoundarySection> */}
           </ContactFormProvider>
         </BrowserRouter>
       </TooltipProvider>

@@ -9,7 +9,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+
+// Paste your Google Apps Script web-app URL here (see GOOGLE_SHEETS_SETUP.md)
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbz5TiD260NqQe4aXcRZ5dOlRnv_4CbVfeEbjAllhfbT1M9CkUw-_2fL8Zj_oab1wLW7/exec";
 
 interface ContactFormDialogProps {
   open: boolean;
@@ -21,6 +26,7 @@ const ContactFormDialog = ({ open, onOpenChange }: ContactFormDialogProps) => {
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -32,15 +38,41 @@ const ContactFormDialog = ({ open, onOpenChange }: ContactFormDialogProps) => {
       return;
     }
 
+    if (!GOOGLE_SCRIPT_URL) {
+      toast({
+        title: "Form is not connected yet.",
+        description: "Add your Google Apps Script URL in ContactFormDialog.tsx.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setSubmitting(true);
-    // Simulate submission
-    await new Promise((r) => setTimeout(r, 800));
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ firstName, lastName, phone, email, message }),
+      });
+    } catch (err) {
+      setSubmitting(false);
+      console.error("Lead submit failed:", err);
+      toast({
+        title: "Something went wrong.",
+        description: "Please try again in a moment.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setSubmitting(false);
+
     toast({ title: "Thank you!", description: "Our team will reach out shortly." });
     setFirstName("");
     setLastName("");
     setPhone("");
     setEmail("");
-    setSubmitting(false);
+    setMessage("");
     onOpenChange(false);
   };
 
@@ -48,7 +80,7 @@ const ContactFormDialog = ({ open, onOpenChange }: ContactFormDialogProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl">Talk to Our Team</DialogTitle>
+          <DialogTitle className="font-display text-xl">Learn More</DialogTitle>
           <DialogDescription>
             Fill in your details and we'll get back to you about development opportunities at 48&nbsp;E.&nbsp;Pershing&nbsp;Road.
           </DialogDescription>
@@ -99,6 +131,17 @@ const ContactFormDialog = ({ open, onOpenChange }: ContactFormDialogProps) => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="john@example.com"
               maxLength={255}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="message">Message (optional)</Label>
+            <Textarea
+              id="message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Tell us about your concept or questions…"
+              maxLength={2000}
+              rows={4}
             />
           </div>
           <Button type="submit" className="w-full" disabled={submitting}>
