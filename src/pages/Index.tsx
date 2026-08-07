@@ -111,7 +111,7 @@ const Index = () => {
               Explore the Opportunity
             </Button>
           </Link>
-          <Button size="lg" variant="outline" className="border-2 border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 font-body text-sm uppercase tracking-wider px-8"
+          <Button size="lg" variant="outline" className="border-2 border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground font-body text-sm uppercase tracking-wider px-8"
             onClick={openContactForm}>
             Learn More
           </Button>
