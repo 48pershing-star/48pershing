@@ -28,7 +28,7 @@ const Footer = () => {
             <h4 className="text-primary-foreground font-display text-lg mb-3">Developer Partner</h4>
             <p className="font-body text-sm leading-relaxed mb-4">
               R&D Builders<br />
-              Build-to-suit construction execution
+              {/* Build-to-suit construction execution */}
             </p>
             <Button size="sm" onClick={openContactForm} className="font-body text-xs uppercase tracking-wider">
               Learn More
