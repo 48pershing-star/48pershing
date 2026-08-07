@@ -78,11 +78,14 @@ const ContactFormDialog = ({ open, onOpenChange }: ContactFormDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">Learn More</DialogTitle>
-          <DialogDescription>
-            Fill in your details and we'll get back to you about development opportunities at 48&nbsp;E.&nbsp;Pershing&nbsp;Road.
+          <DialogDescription className="text-xs">
+            This site aligns with two major City of Chicago grant programs applicable to qualifying commercial developments. Both programs evaluate project feasibility based on estimated construction costs and developer capacity. Grant amounts typically range from $50K–$250K depending on project scope, timeline, and community impact.
+          </DialogDescription>
+          <DialogDescription className="text-xs">
+            Grants range from $250,000 to $5M. CDG Medium caps @ $5M.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">

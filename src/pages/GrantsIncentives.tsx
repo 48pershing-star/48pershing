@@ -34,8 +34,13 @@ const GrantsIncentives = () => (
     <section className="py-24 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
         <p className="font-body text-muted-foreground text-center mb-12 leading-relaxed">
-          This site aligns with two major City of Chicago grant programs applicable to qualifying commercial developments.
-          Both programs evaluate project feasibility based on estimated construction costs and developer capacity. Grant amounts typically range from <strong className="text-foreground">$50K–$250K</strong> depending on project scope, timeline, and community impact.
+          This site aligns with two major City of Chicago grant programs
+          applicable to qualifying commercial developments. Both programs
+          evaluate project feasibility based on estimated construction costs and
+          developer capacity. Grant amounts typically range from{" "}
+          <strong className="text-foreground">$50K–$250K</strong> depending on
+          project scope, timeline, and community impact. Grants range from
+          $250,000 to $5M. CDG Medium caps @ $5M.
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">
@@ -48,9 +53,15 @@ const GrantsIncentives = () => (
               transition={{ delay: i * 0.15 }}
               className="border border-border rounded-lg p-8 bg-card hover:shadow-md transition-shadow"
             >
-              <span className="font-display text-4xl font-bold text-primary/20">{g.num}</span>
-              <h3 className="font-display text-xl font-bold text-card-foreground mt-2">{g.title}</h3>
-              <p className="font-body text-muted-foreground text-sm mt-3 leading-relaxed">{g.desc}</p>
+              <span className="font-display text-4xl font-bold text-primary/20">
+                {g.num}
+              </span>
+              <h3 className="font-display text-xl font-bold text-card-foreground mt-2">
+                {g.title}
+              </h3>
+              <p className="font-body text-muted-foreground text-sm mt-3 leading-relaxed">
+                {g.desc}
+              </p>
               <a
                 href={g.link}
                 target="_blank"
@@ -69,9 +80,13 @@ const GrantsIncentives = () => (
 
         <div className="text-center mt-12">
           <p className="font-body text-muted-foreground mb-4">
-            Early-stage cost estimation and developer partnership documentation strengthen grant applications.
+            Early-stage cost estimation and developer partnership documentation
+            strengthen grant applications.
           </p>
-          <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8">
+          <Button
+            size="lg"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8"
+          >
             Request Grant Discussion
           </Button>
         </div>
