@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
+import { useContactForm } from "@/components/ContactFormProvider";
 
 const grants = [
   {
@@ -18,7 +19,10 @@ const grants = [
   },
 ];
 
-const GrantsIncentives = () => (
+const GrantsIncentives = () => {
+  const { openContactForm } = useContactForm();
+
+  return (
   <main className="pt-20">
     <section className="py-20 bg-section-dark text-primary-foreground">
       <div className="container mx-auto px-4">
@@ -85,6 +89,7 @@ const GrantsIncentives = () => (
           </p>
           <Button
             size="lg"
+            onClick={openContactForm}
             className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8"
           >
             Request Grant Discussion
@@ -93,6 +98,7 @@ const GrantsIncentives = () => (
       </div>
     </section>
   </main>
-);
+  );
+};
 
 export default GrantsIncentives;

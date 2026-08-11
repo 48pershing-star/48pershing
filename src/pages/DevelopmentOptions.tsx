@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
+import { useContactForm } from "@/components/ContactFormProvider";
 import medicalImg from "@/assets/concept-medical.jpg";
 import wellnessImg from "@/assets/concept-wellness.jpg";
 import kitchenImg from "@/assets/concept-kitchen.jpg";
@@ -44,7 +44,10 @@ const structures = [
   { title: "Developer Collaboration", desc: "Via R&D Builders" },
 ];
 
-const DevelopmentOptions = () => (
+const DevelopmentOptions = () => {
+  const { openContactForm } = useContactForm();
+
+  return (
   <main className="pt-20">
     {/* Header */}
     <section className="py-20 bg-section-dark text-primary-foreground">
@@ -87,11 +90,13 @@ const DevelopmentOptions = () => (
           </p>
         </div>
         <div className="text-center mt-8">
-          <Link to="/plans">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8">
-              Request Concept Review
-            </Button>
-          </Link>
+          <Button
+            size="lg"
+            onClick={openContactForm}
+            className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8"
+          >
+            Request Concept Review
+          </Button>
         </div>
       </div>
     </section>
@@ -147,16 +152,10 @@ const DevelopmentOptions = () => (
             </motion.div>
           ))}
         </div>
-        <div className="text-center mt-12">
-          <Link to="/plans">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8">
-              Request Concept Review
-            </Button>
-          </Link>
-        </div>
       </div>
     </section>
   </main>
-);
+  );
+};
 
 export default DevelopmentOptions;

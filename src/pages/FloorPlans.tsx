@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Lock, Shield, FileText, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/SectionHeading";
+import { useContactForm } from "@/components/ContactFormProvider";
 
 const plans = [
   { title: "Professional Office Suites", status: "Floor Plan Available" },
@@ -10,6 +11,8 @@ const plans = [
 ];
 
 const FloorPlans = () => {
+  const { openContactForm } = useContactForm();
+
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
   };
@@ -95,7 +98,11 @@ const FloorPlans = () => {
 
           {/* CTA */}
           <div className="text-center mt-12">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8">
+            <Button
+              size="lg"
+              onClick={openContactForm}
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-body uppercase tracking-wider px-8"
+            >
               Request NDA for Detailed Plans
             </Button>
           </div>
